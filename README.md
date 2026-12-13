@@ -1,23 +1,12 @@
-<div align="center">
+**English** | [Bahasa Indonesia](README.id.md)
 
-# 📝 KerjainYuk
+# KerjainYuk
 
-### Catat cepat, kerjakan sekarang, selesai tepat waktu. ✨
+KerjainYuk is a lightweight task manager that runs in the browser. It is meant for people such as university students, school students, and workers who want to write a task down quickly and not miss its deadline. Active tasks are sorted automatically by the nearest deadline, so the most urgent one is always at the top.
 
-Aplikasi pencatat tugas (task management) yang sederhana, fun, dan ringan —
-tanpa backend, tanpa ribet, langsung kerjain aja! 🚀
+There is no backend and no account: all data is stored in the browser's `localStorage`. The interface is in Indonesian. The app is also an installable PWA.
 
-![React](https://img.shields.io/badge/React-19-61DAFB?logo=react&logoColor=white&style=flat-square)
-![TypeScript](https://img.shields.io/badge/TypeScript-5-3178C6?logo=typescript&logoColor=white&style=flat-square)
-![TailwindCSS](https://img.shields.io/badge/TailwindCSS-4-06B6D4?logo=tailwindcss&logoColor=white&style=flat-square)
-![Vite](https://img.shields.io/badge/Vite-8-646CFF?logo=vite&logoColor=white&style=flat-square)
-![LocalStorage](https://img.shields.io/badge/Storage-LocalStorage-FFA500?style=flat-square)
-
-</div>
-
----
-
-## Tampilan
+## Screenshots
 
 <p align="center">
   <img src="docs/screenshots/kerjainyuk-1.webp" width="100%" alt="KerjainYuk" />
@@ -27,135 +16,60 @@ tanpa backend, tanpa ribet, langsung kerjain aja! 🚀
   <img src="docs/screenshots/kerjainyuk-3.webp" width="49%" alt="KerjainYuk" />
 </p>
 
-## 💡 Tentang Project
+## Features
 
-**KerjainYuk** dibuat untuk siapa pun yang ingin mencatat dan menyelesaikan tugas
-dengan cepat tanpa distraksi — mahasiswa, pelajar, pekerja, atau siapa saja yang
-sering kelupaan deadline 😅
+- Dashboard of active tasks sorted by nearest deadline, with a countdown and a status badge (overdue, under 24 hours, under 3 days, normal).
+- Add a task with a title, a category, and a deadline. The time is optional and defaults to 23:59.
+- Edit, delete, and mark tasks as done.
+- Automatic "missed" status: every time the app opens, tasks that are past their deadline are moved to the history as missed.
+- History page that lists completed and missed tasks.
+- Custom categories that can be added, renamed, and deleted (default categories: Kuliah and Keseharian). Each category gets its own color.
+- Short statistics: number of active, completed, and missed tasks.
+- A random motivational sentence on the dashboard.
+- Light and dark theme, remembered between visits.
+- Export and import of all data as a JSON file, and a "delete all data" action with confirmation.
+- Responsive layout with a bottom navigation bar on small screens.
+- PWA with offline caching and an update prompt, plus a "what's new" list per version.
 
-Berbeda dari aplikasi to-do list yang kompleks, KerjainYuk fokus pada:
+## Tech stack
 
-- ⚡ **Input tugas secepat kilat**
-- 🎯 **Prioritas otomatis berdasarkan deadline terdekat**
-- 🧘 **Tampilan sederhana, tidak bikin pusing**
-- 🔥 **Motivasi biar makin produktif**
-- 😄 **Pengalaman yang fun & ringan**
+- React 19 and TypeScript
+- Tailwind CSS 4
+- React Router DOM 7
+- React Context and custom hooks for state (no state library)
+- `localStorage` for storage (keys prefixed with `kerjainyuk:`)
+- Vite 8 with vite-plugin-pwa
+- ESLint
 
-> Project ini juga dibuat sebagai **portfolio Frontend Developer** 👨‍💻
+## Project structure
 
----
+```
+src/
+  components/   task, category, motivation, statistics, settings, shared
+  contexts/     TasksContext, CategoriesContext, ThemeContext
+  hooks/        useTasks, useCategories, useTheme, useMotivation
+  pages/        Dashboard, AddTask, EditTask, Categories, History, Settings
+  router/       route configuration
+  services/     localStorageService
+  types/        TypeScript types (Task, HistoryTask, Category, AppData)
+  utils/        deadline, formatter, categoryColor, exportImport, motivation
+  data/         changelog (app version and what's new)
+```
 
-## ✨ Fitur Utama
+## Getting started
 
-| Fitur | Deskripsi |
-|---|---|
-| 📋 **Dashboard Tugas** | Lihat semua tugas aktif, otomatis terurut dari deadline paling dekat |
-| ➕ **Tambah Tugas** | Form super singkat — judul, kategori, deadline. Waktu opsional, default `23:59` |
-| ✏️ **Edit Tugas** | Ubah judul, kategori, atau deadline kapan saja |
-| 🗑️ **Hapus Tugas** | Hapus tugas yang sudah tidak relevan |
-| ✅ **Tandai Selesai** | Satu klik, tugas langsung pindah ke riwayat sebagai *completed* |
-| 🕘 **Riwayat Tugas** | Rekap semua tugas yang sudah *completed* maupun *missed* |
-| ⏰ **Auto Missed System** | Tugas yang lewat deadline otomatis ditandai *missed* setiap app dibuka |
-| 🏷️ **CRUD Kategori** | Tambah, ubah, hapus kategori sendiri (default: *Kuliah* & *Keseharian*) |
-| 📊 **Statistik Ringkas** | Total tugas aktif, selesai, dan terlewat — tanpa progress bar yang bikin ribet |
-| 💬 **Motivasi Acak** | Kata-kata penyemangat random tiap kali dashboard dibuka |
-| 🌗 **Light & Dark Mode** | Tema tersimpan otomatis sesuai pilihanmu |
-| 💾 **Export & Import Data** | Backup/restore semua data jadi file `.json` — datamu, kendalimu |
-| ⚠️ **Hapus Semua Data** | Dengan konfirmasi dulu, biar nggak kepencet nggak sengaja |
-
----
-
-## 🛠️ Tech Stack
-
-<div align="center">
-
-| Kategori | Teknologi |
-|---|---|
-| ⚛️ **UI Library** | [React 19](https://react.dev/) |
-| 🔷 **Bahasa** | [TypeScript](https://www.typescriptlang.org/) |
-| 🎨 **Styling** | [TailwindCSS 4](https://tailwindcss.com/) |
-| 🧭 **Routing** | [React Router DOM](https://reactrouter.com/) |
-| 🧠 **State Management** | React Context API + Custom Hooks (tanpa Redux!) |
-| 💾 **Penyimpanan** | LocalStorage (100% client-side, tanpa backend) |
-| ⚡ **Build Tool** | [Vite](https://vitejs.dev/) |
-
-</div>
-
----
-
-## 🚀 Menjalankan di Lokal
+Prerequisites: Node.js and npm.
 
 ```bash
-# 1. Clone repo ini
-git clone https://github.com/<username>/kerjain-yuk.git
-cd kerjain-yuk
-
-# 2. Install dependencies
 npm install
-
-# 3. Jalankan dev server
-npm run dev
+npm run dev       # http://localhost:5173
+npm run build     # type-check and production build
+npm run preview   # preview the build
+npm run lint      # ESLint
 ```
 
-Buka `http://localhost:5173` dan mulai catat tugasmu! 🎉
+No automated tests are included.
 
-### 📦 Script lainnya
+## Context
 
-```bash
-npm run build    # 🏗️  build untuk production
-npm run preview  # 👀  preview hasil build
-npm run lint     # 🔍  cek kualitas kode
-```
-
----
-
-## 📁 Struktur Folder
-
-```text
-src
-├── assets             # 🖼️  gambar & ikon
-├── components         # 🧩  komponen UI per domain (task, category, motivation, dll)
-├── pages               # 📄  halaman (Dashboard, AddTask, Categories, History, Settings)
-├── hooks               # 🪝  custom hooks (useTasks, useCategories, useTheme, useMotivation)
-├── contexts            # 🧠  React Context (state global)
-├── services            # 💾  localStorageService
-├── types               # 🔷  definisi tipe TypeScript
-├── utils               # 🛠️  helper (deadline, formatter, exportImport, motivation)
-└── router               # 🧭  konfigurasi routing
-```
-
----
-
-## 🎨 Tampilan
-
-KerjainYuk hadir dengan tampilan **colorful & playful** — setiap kategori tugas
-otomatis dapat warnanya sendiri 🌈, plus dukungan **light mode** ☀️ yang cerah dan
-**dark mode** 🌙 yang nyaman di mata. Responsif di desktop maupun mobile, lengkap
-dengan bottom navigation bar ala aplikasi native di layar kecil 📱
-
----
-
-## 🗺️ Roadmap (Opsional, di luar MVP)
-
-- [ ] 🔥 **Streak** — hitung hari berturut-turut produktif
-- [ ] 🏆 **Achievement** — badge pencapaian (10, 50, 100 tugas selesai)
-- [ ] 🎉 **Sound Effect & Confetti** — perayaan kecil saat tugas selesai
-- [ ] 📲 **PWA** — install KerjainYuk seperti aplikasi native
-
----
-
-## 🤝 Kontribusi
-
-Project ini awalnya dibuat sebagai portfolio pribadi, tapi saran & masukan selalu
-terbuka! Jangan ragu untuk membuka *issue* atau *pull request* 🙌
-
----
-
-<div align="center">
-
-Dibuat dengan ❤️ dan secangkir kopi ☕
-
-**KerjainYuk** — *Catat cepat, kerjakan sekarang, selesai tepat waktu.*
-
-</div>
-
+A personal project, also made as a frontend portfolio piece.

@@ -17,6 +17,16 @@ tanpa backend, tanpa ribet, langsung kerjain aja! 🚀
 
 ---
 
+## Tampilan
+
+<p align="center">
+  <img src="docs/screenshots/kerjainyuk-1.webp" width="100%" alt="KerjainYuk" />
+</p>
+<p align="center">
+  <img src="docs/screenshots/kerjainyuk-2.webp" width="49%" alt="KerjainYuk" />
+  <img src="docs/screenshots/kerjainyuk-3.webp" width="49%" alt="KerjainYuk" />
+</p>
+
 ## 💡 Tentang Project
 
 **KerjainYuk** dibuat untuk siapa pun yang ingin mencatat dan menyelesaikan tugas
